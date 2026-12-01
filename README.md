@@ -12,25 +12,25 @@ The source is in `UniversalHookX/`. Prebuilt DLLs, game files and personal Visua
 
 ### Ship cards
 
-[![Seven ship cards with the local ship outlined in green](https://3r4y.github.io/posts/waruniversereverseengineering/ships.png)](https://3r4y.github.io/posts/waruniversereverseengineering/ship-cards.mp4)
+https://github.com/user-attachments/assets/399c5872-6965-42b4-995e-c2c7ac4c6394
 
-The two `Hyper|Jenta` cards share a name and have different world coordinates. Click the image for the v1.0 Ships tab recording.
+The v1.0 Ships tab, before and after starting the bot.
 
 ### Early console
 
-[![Console output with ship IDs, pilot names and null drone arrays](https://3r4y.github.io/posts/waruniversereverseengineering/console.png)](https://3r4y.github.io/posts/waruniversereverseengineering/console-test.mp4)
+https://github.com/user-attachments/assets/4636be33-f2e0-4d6f-bc12-24162a14ac68
 
-The console keeps printing pilot names even when the drone array is null. The image links to an early combat recording with the console open.
+An early combat test with the console beside the game.
 
 ### Attack panel, v1.3
 
-[![The Attack tab beside the War Universe client during a fight](https://3r4y.github.io/posts/waruniversereverseengineering/media/wide/attack-panel-wide.png)](https://3r4y.github.io/posts/waruniversereverseengineering/attack-panel.mp4)
+https://github.com/user-attachments/assets/cce452c0-07ff-4b7e-a50b-e0ea63f1f5d2
 
 The panel is on the right. The hit and miss indicators come from the game.
 
 ### Menu closed
 
-[![The same client view during a fight with the overlay menu closed](https://3r4y.github.io/posts/waruniversereverseengineering/media/wide/combat-hit-wide.png)](https://3r4y.github.io/posts/waruniversereverseengineering/combat.mp4)
+https://github.com/user-attachments/assets/f303802f-567f-43ee-bb43-7ff36f4690c7
 
 Fourteen seconds from one fight, without cuts. [Watch the 71-second recap](https://3r4y.github.io/posts/waruniversereverseengineering/recap.mp4).
 
