@@ -2,11 +2,11 @@
 
 <p align="center"><i>War Universe 1.233.0 internals: Java ship data in a C++ overlay</i></p>
 
-I made this in 2025, starting from [UniversalHookX](https://github.com/bruhmoment21/UniversalHookX/tree/1e5496720c0493a9b79360fb82f8cca512eff956). The ImGui panel showed ship samples from the Java client, their world coordinates, and a short history of ships observed dead.
+I made this bot in 2025, starting from [UniversalHookX](https://github.com/bruhmoment21/UniversalHookX/tree/1e5496720c0493a9b79360fb82f8cca512eff956). The ImGui panel shows the ships sampled from the Java client, their world coordinates, and a short history of ships observed dead.
 
 Write-up: [Reverse Engineering "War Universe"](https://3r4y.github.io/posts/waruniversereverseengineering/#ship-data)
 
-This repo contains the recordings’ links and source excerpts. The original project files and DLL are not included.
+The source is in `UniversalHookX/`. Prebuilt DLLs, game files and personal Visual Studio settings are not included.
 
 ## Demos
 
@@ -36,7 +36,7 @@ Fourteen seconds from one fight, without cuts. [Watch the 71-second recap](https
 
 ## Ship data
 
-`ShipData` in `jni_manager.hpp` stores one ship sample. This is the original declaration with comments omitted.
+[`ShipData`](UniversalHookX/src/jni/jni_manager.hpp) stores one ship sample. This is the original declaration with comments omitted.
 
 ```cpp
 struct ShipData {
@@ -64,7 +64,7 @@ struct ShipData {
 
 ### Faction names
 
-`GetFactionName` in `jni_manager.cpp` supplies the label on the card. A faction ID outside 1 through 3 is displayed as `Unknown`.
+[`GetFactionName`](UniversalHookX/src/jni/jni_manager.cpp#L69-L72) supplies the label on the card. A faction ID outside 1 through 3 is displayed as `Unknown`.
 
 ```cpp
 static const char* GetFactionName(int factionId) {
@@ -75,7 +75,7 @@ static const char* GetFactionName(int factionId) {
 
 ### Pilot names
 
-`ReadStringField` in `jni_manager.cpp` copies the characters into a C++ string before releasing the JNI buffer.
+[`ReadStringField`](UniversalHookX/src/jni/jni_manager.cpp#L87-L93) copies the characters into a C++ string before releasing the JNI buffer.
 
 ```cpp
 const char* str = env->GetStringUTFChars((jstring)strObj, nullptr);
@@ -89,9 +89,18 @@ return result;
 
 ### Card coordinates
 
-`DrawShipCard` in `menu.cpp` formats the world coordinates as whole numbers for display. The stored coordinates stay as floats.
+[`DrawShipCard`](UniversalHookX/src/menu/menu.cpp#L161-L165) formats the world coordinates as whole numbers for display. The stored coordinates stay as floats.
 
 ```cpp
 char coordsText[64];
 snprintf(coordsText, sizeof(coordsText), "X: %.0f  Y: %.0f", ship.worldX, ship.worldY);
 ```
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| [`UniversalHookX.sln`](UniversalHookX.sln) | Original Visual Studio solution. |
+| [`UniversalHookX/src/jni/`](UniversalHookX/src/jni/) | JNI bindings, ship snapshots and history. |
+| [`UniversalHookX/src/menu/`](UniversalHookX/src/menu/) | ImGui cards, settings and debug views. |
+| [`UniversalHookX/src/dependencies/`](UniversalHookX/src/dependencies/) | Bundled Dear ImGui and MinHook. |
